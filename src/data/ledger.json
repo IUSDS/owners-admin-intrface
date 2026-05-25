@@ -1,0 +1,8 @@
+[
+  { "id": "le-240", "bookingId": "FH-29485", "ownerId": "o-001", "yachtId": "y-001", "category": "base_rate", "type": "credit", "amount": 4800, "date": "2026-05-25", "source": "system", "note": "" },
+  { "id": "le-241", "bookingId": "FH-29485", "ownerId": "o-001", "yachtId": "y-001", "category": "fuel", "type": "debit", "amount": 380, "date": "2026-05-25", "source": "system", "note": "65 gal x $5.85" },
+  { "id": "le-242", "bookingId": "FH-29485", "ownerId": "o-001", "yachtId": "y-001", "category": "kokomo_share", "type": "debit", "amount": 1200, "date": "2026-05-25", "source": "system", "note": "" },
+  { "id": "le-243", "bookingId": "FH-29485", "ownerId": "o-001", "yachtId": "y-001", "category": "manual_adjustment", "type": "credit", "amount": 240, "date": "2026-05-24", "source": "admin", "note": "Captain tip pass-through (Casey W.)" },
+  { "id": "le-220", "bookingId": "KC-9908", "ownerId": "o-002", "yachtId": "y-003", "category": "base_rate", "type": "credit", "amount": 11200, "date": "2026-05-21", "source": "system", "note": "" },
+  { "id": "le-221", "bookingId": "KC-9908", "ownerId": "o-002", "yachtId": "y-003", "category": "staff_cost", "type": "debit", "amount": 900, "date": "2026-05-21", "source": "system", "note": "Captain + mate" }
+]

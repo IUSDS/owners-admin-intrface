@@ -1,0 +1,649 @@
+﻿Admin Side High-Level Architecture
+1) Core Purpose of the Admin System
+The admin side should allow Kokomo/Yacht Club operators to:
+* Manage yacht owners and their profiles.
+* Manage yachts and owner-to-yacht mappings.
+* View all bookings across booking_fh and Charters.
+* Recompute owner earnings and booking financial snapshots.
+* Manage revenue rules, fuel pricing, discounts, marina charges, and staff-cost assumptions.
+* Add manual ledger entries.
+* Resolve pricing errors and finance exceptions through admin flags.
+* Review payout amounts owed to owners.
+* Monitor system health, sync status, and finance calculation accuracy.
+In simple terms, the owner app is for owners to see their own yachts, bookings, and earnings, while the admin app is for internal operators to control, correct, audit, and approve the entire financial and operational flow.
+________________
+
+
+2) Recommended Admin Architecture
+Frontend Layer
+The admin panel can be built as a separate web app using:
+* React, Vite, or Next.js
+* Tailwind CSS for UI
+* React Query or TanStack Query for API state
+* Role-based route protection
+* Token-based authentication using the existing JWT flow
+* Separate layout from the owner app
+Recommended frontend structure:
+admin-app/
+├── src/
+│   ├── app/
+│   │   ├── login/
+│   │   ├── dashboard/
+│   │   ├── owners/
+│   │   ├── yachts/
+│   │   ├── bookings/
+│   │   ├── finance/
+│   │   ├── ledger/
+│   │   ├── flags/
+│   │   ├── payouts/
+│   │   ├── reports/
+│   │   └── settings/
+│   ├── components/
+│   ├── services/
+│   ├── hooks/
+│   ├── utils/
+│   └── types/
+
+
+The admin frontend should not reuse the owner dashboard UI directly. It should have a more operational layout with filters, tables, status indicators, reconciliation views, and export options.
+________________
+
+
+Backend Layer
+The current FastAPI backend already supports JWT authentication, session cookies, protected docs, owner dashboard routes, finance rules, fuel settings, ledger entries, and admin flags.
+For admin, I would organize the backend into dedicated admin routers:
+routes/admin/
+├── admin_auth.py
+├── admin_dashboard.py
+├── admin_owners.py
+├── admin_yachts.py
+├── admin_bookings.py
+├── admin_finance.py
+├── admin_ledger.py
+├── admin_flags.py
+├── admin_payouts.py
+├── admin_reports.py
+└── admin_system.py
+
+
+This keeps the admin API clean and avoids mixing owner-facing APIs with internal operator workflows.
+________________
+
+
+3) Admin Dashboard Overview
+The main admin dashboard should show a high-level operational summary.
+Dashboard Widgets
+* Total active owners
+* Total yachts
+* Total bookings this month
+* Revenue generated
+* Owner payout amount pending
+* Open admin flags
+* Missing pricing issues
+* Recent booking sync changes
+* Recent manual ledger entries
+* Fuel price currently active
+* Finance rules currently active
+Dashboard Filters
+* Date range
+* Booking source: KYC or KC
+* Yacht
+* Owner
+* Booking status
+* Flag status
+* Payout status
+This screen should help the admin quickly identify what needs action.
+________________
+
+
+4) Owner Management Module
+The owner module should manage everything related to yacht_owner_details.
+Existing backend already supports owner profile data, soft deletion, username lookup, profile updates, password reset, and active-user filtering through is_deleted.
+Admin Capabilities
+* View all owners.
+* Search by name, email, username, phone, company, or yacht.
+* View owner profile.
+* Edit owner details.
+* Soft-delete or restore owner.
+* Reset owner password.
+* Upload or update profile picture.
+* View owner’s yachts.
+* View owner’s bookings.
+* View owner’s ledger.
+* View owner’s earnings.
+* View owner’s admin flags.
+* View owner payout history.
+Owner Detail Page Sections
+Owner Profile
+Assigned Yachts
+Bookings
+Earnings Summary
+Expense Ledger
+Admin Flags
+Payout History
+Activity Log
+
+
+________________
+
+
+5) Yacht Management Module
+This module controls the yachts table and the yacht_owners mapping table.
+The backend already treats yachts as the yacht master table and yacht_owners as the owner-to-yacht relationship table.
+Admin Capabilities
+* View all yachts.
+* Add a new yacht.
+* Edit yacht details.
+* Assign yacht to owner.
+* Remove yacht-owner mapping.
+* View yacht bookings.
+* View yacht pricing rules.
+* View yacht ledger entries.
+* View yacht finance snapshots.
+* Identify unmatched bookings where vessel_name does not cleanly match a yacht.
+Important Admin Requirement
+Because current booking matching depends on vessel_name LIKE %yacht_name%, the admin should have a Yacht Matching Tool.
+This tool should allow the admin to map inconsistent booking vessel names to the correct yacht.
+Example:
+Booking vessel name: 52 Rally Point Charter
+Matched yacht: KYC - 52' Rally Point
+Status: Confirmed by admin
+
+
+This will reduce finance errors and unresolved admin flags.
+________________
+
+
+6) Booking Management Module
+The admin should be able to see all bookings from both booking sources:
+* booking_fh
+* Charters
+The backend already treats FareHarbor bookings as KYC bookings and Charters records as KC bookings in the finance sync layer.
+Admin Capabilities
+* View all bookings.
+* Filter by source, yacht, owner, date, booking status, customer, or tour type.
+* Open booking detail page.
+* See raw booking data.
+* See parsed financial data.
+* See yacht-owner mapping.
+* See linked snapshot.
+* See linked ledger entries.
+* Trigger finance recomputation for one booking.
+* Trigger finance recomputation for an owner.
+* Mark booking as reviewed.
+* Add internal notes.
+Booking Detail Page Sections
+Booking Summary
+Customer Details
+Yacht and Owner Mapping
+Tour and Add-ons
+Payment Details
+Finance Breakdown
+Ledger Entries
+Snapshot History
+Admin Flags
+Internal Notes
+
+
+________________
+
+
+7) Finance Control Center
+This is the most important admin module.
+The uploaded backend already has a finance engine that calculates base rate, discount, processing fee, staff cost, incidentals, fuel, marina charge, Kokomo share, owner gross, total expenses, and total owed to owner. It also creates admin flags when pricing cannot be resolved.
+Finance Control Center Should Include
+Financial Rules
+Admins should manage:
+* Default discount percentage
+* Processing fee percentage
+* Staff cost default
+* Marina charge
+* Kokomo revenue share
+* Owner revenue share
+* Fuel calculation rules
+* Incidentals handling
+* Add-on cost treatment
+Fuel Settings
+Admins should be able to:
+* View active fuel price.
+* Update fuel price per gallon.
+* See previous fuel settings.
+* Apply fuel updates only to future bookings or allow manual recomputation for old bookings.
+The existing backend already has fuel_settings with price_per_gallon, unit, and is_active.
+Tour Pricing Mapping
+Admins should manage:
+* Yacht
+* Tour type
+* KC price
+* KYC points
+* Point-to-dollar conversion logic
+This is required because the current backend uses yacht_tour_pricing and tour_types to resolve KC base price and KYC point-based pricing.
+________________
+
+
+8) Admin Flags and Manual Review Module
+The existing backend already includes admin_flags for manual review and exception handling. These flags are created when pricing cannot be resolved or manually by admin APIs.
+Flag Types
+Recommended flag types:
+missing_pricing
+unmatched_yacht
+missing_owner_mapping
+invalid_tour_type
+fuel_parse_error
+negative_owner_payout
+booking_amount_mismatch
+manual_review_required
+duplicate_booking_snapshot
+ledger_reconciliation_issue
+
+
+Flag Statuses
+open
+in_review
+resolved
+ignored
+reopened
+
+
+Admin Capabilities
+* View all flags.
+* Filter by status, owner, yacht, booking, and flag type.
+* Open flag detail.
+* See payload JSON.
+* Add admin note.
+* Assign flag to team member.
+* Resolve flag.
+* Reopen flag.
+* Trigger booking recomputation after fixing the issue.
+This module is essential because the finance system depends on clean pricing, clean yacht mapping, and clean booking data.
+________________
+
+
+9) Expense Ledger and Manual Adjustments
+The backend already uses expense_ledger_entries as the primary ledger table for revenue and expense deltas. It supports credit and debit entries, categories, SRQ cost, markup, chargeable cost, and expense dates.
+Admin Capabilities
+* View all ledger entries.
+* Filter by owner, yacht, booking, category, date range, and entry type.
+* Add manual ledger entry.
+* Edit or void manual ledger entry.
+* Attach receipt or supporting note.
+* See whether entry was system-generated or admin-created.
+* Compare snapshot-derived entries with manual adjustments.
+* Export ledger by owner, yacht, or date range.
+Recommended Ledger Entry Types
+credit
+debit
+adjustment
+reversal
+payout
+correction
+
+
+Recommended Categories
+base_rate
+discount
+processing_fee
+staff_cost
+fuel
+incidentals
+marina_charge
+owner_share
+kokomo_share
+manual_adjustment
+payout
+
+
+________________
+
+
+10) Booking Financial Snapshots
+The backend already uses booking_financial_snapshots for idempotency, change detection, and finance recomputation history.
+The admin should have a snapshot viewer.
+Snapshot Viewer Should Show
+* Booking source
+* Booking key
+* Booking ID
+* Yacht
+* Owner
+* Snapshot hash
+* Previous snapshot
+* Current snapshot
+* Changed fields
+* Last seen date
+* Last recomputed date
+Why This Matters
+If a booking changes after initial sync, the admin needs to know exactly what changed and why ledger delta entries were created.
+Example:
+Original booking total: $3,000
+Updated booking total: $3,500
+Change detected: $500 increase
+System action: Created delta ledger entry
+Admin status: Review not required
+
+
+________________
+
+
+11) Payout Management Module
+The current backend computes owner earnings and total owed to owner, but the admin side should add a formal payout workflow.
+Payout Workflow
+Finance sync completed
+Ledger entries reviewed
+Owner payout calculated
+Admin reviews payout batch
+Admin approves payout
+Payment is marked as paid
+Owner sees payout status
+
+
+Payout Statuses
+draft
+pending_review
+approved
+paid
+cancelled
+reopened
+
+
+Recommended New Tables
+owner_payout_batches
+owner_payout_items
+owner_payout_adjustments
+
+
+Payout Batch Fields
+id
+batch_number
+owner_id
+from_date
+to_date
+gross_revenue
+total_expenses
+total_adjustments
+net_payout
+status
+approved_by
+approved_at
+paid_at
+created_at
+updated_at
+
+
+Payout Item Fields
+id
+batch_id
+booking_id
+yacht_id
+owner_id
+snapshot_id
+ledger_total
+owner_owed_amount
+status
+created_at
+updated_at
+
+
+This will make payouts auditable and prevent confusion between calculated earnings and actually paid earnings.
+________________
+
+
+12) Reports and Export Module
+The admin should have a dedicated reporting area.
+Reports
+* Owner earnings report
+* Yacht performance report
+* Booking revenue report
+* Fuel cost report
+* Ledger report
+* Payout report
+* Open flags report
+* Missing pricing report
+* Monthly finance summary
+* KC vs KYC booking source report
+Export Formats
+* CSV
+* Excel
+* PDF summary
+* Accountant-friendly ledger export
+________________
+
+
+13) Admin User and Role Management
+The current backend identifies an admin role conceptually, but for production, the admin side should have proper role-based access control.
+Recommended Admin Roles
+Super Admin
+Finance Admin
+Operations Admin
+Support Admin
+Read-Only Admin
+
+
+Permission Examples
+Super Admin
+* Full access.
+* Manage admins.
+* Manage finance rules.
+* Approve payouts.
+* Delete or restore records.
+Finance Admin
+* Manage financial rules.
+* Manage fuel settings.
+* Manage ledgers.
+* Approve payouts.
+* Resolve finance flags.
+Operations Admin
+* Manage owners.
+* Manage yachts.
+* Review bookings.
+* Resolve operational flags.
+Support Admin
+* View owners.
+* View bookings.
+* Add notes.
+* Cannot edit finance rules or payouts.
+Read-Only Admin
+* Can view reports and data.
+* Cannot modify anything.
+Recommended New Tables
+admin_users
+admin_roles
+admin_permissions
+admin_user_roles
+admin_audit_logs
+
+
+________________
+
+
+14) Audit Logging
+Every sensitive admin action should be logged.
+Actions to Log
+* Owner profile updated
+* Owner soft-deleted
+* Yacht assigned to owner
+* Financial rule changed
+* Fuel setting changed
+* Manual ledger entry added
+* Ledger entry edited
+* Admin flag resolved
+* Booking sync triggered
+* Payout approved
+* Payout marked paid
+* Admin login
+* Failed admin login
+Audit Log Fields
+id
+admin_user_id
+action_type
+entity_type
+entity_id
+old_value_json
+new_value_json
+ip_address
+user_agent
+created_at
+
+
+This is critical because the admin side directly affects financial payouts.
+________________
+
+
+15) Suggested Admin API Structure
+Admin Dashboard
+GET /admin/dashboard/summary
+GET /admin/dashboard/recent-activity
+GET /admin/dashboard/open-flags
+
+
+Admin Owners
+GET /admin/owners
+GET /admin/owners/{owner_id}
+PUT /admin/owners/{owner_id}
+PATCH /admin/owners/{owner_id}/status
+GET /admin/owners/{owner_id}/bookings
+GET /admin/owners/{owner_id}/yachts
+GET /admin/owners/{owner_id}/ledger
+GET /admin/owners/{owner_id}/earnings
+
+
+Admin Yachts
+GET /admin/yachts
+POST /admin/yachts
+GET /admin/yachts/{yacht_id}
+PUT /admin/yachts/{yacht_id}
+POST /admin/yachts/{yacht_id}/assign-owner
+DELETE /admin/yachts/{yacht_id}/owners/{owner_id}
+
+
+Admin Bookings
+GET /admin/bookings
+GET /admin/bookings/{booking_source}/{booking_id}
+POST /admin/bookings/{booking_source}/{booking_id}/sync
+GET /admin/bookings/{booking_source}/{booking_id}/snapshot
+GET /admin/bookings/{booking_source}/{booking_id}/ledger
+
+
+Admin Finance
+GET /admin/finance/rules
+PUT /admin/finance/rules/{rule_key}
+GET /admin/finance/fuel-settings
+PUT /admin/finance/fuel-settings
+GET /admin/finance/pricing
+PUT /admin/finance/pricing/{pricing_id}
+POST /admin/finance/recompute
+
+
+Admin Ledger
+GET /admin/ledger
+POST /admin/ledger
+PATCH /admin/ledger/{entry_id}
+POST /admin/ledger/{entry_id}/void
+
+
+Admin Flags
+GET /admin/flags
+GET /admin/flags/{flag_id}
+PATCH /admin/flags/{flag_id}
+POST /admin/flags/{flag_id}/resolve
+POST /admin/flags/{flag_id}/reopen
+
+
+Admin Payouts
+GET /admin/payouts
+POST /admin/payouts/generate
+GET /admin/payouts/{batch_id}
+POST /admin/payouts/{batch_id}/approve
+POST /admin/payouts/{batch_id}/mark-paid
+POST /admin/payouts/{batch_id}/reopen
+
+
+Admin Reports
+GET /admin/reports/owner-earnings
+GET /admin/reports/yacht-performance
+GET /admin/reports/ledger
+GET /admin/reports/payouts
+GET /admin/reports/flags
+
+
+________________
+
+
+16) Admin Data Flow
+Flow 1: Admin Reviews Owner Earnings
+Admin logs in
+Admin opens Owners
+Admin selects owner
+System loads owner profile, yachts, bookings, snapshots, ledger, and earnings
+Admin reviews calculated payout
+Admin opens ledger if adjustment is needed
+Admin approves payout batch
+Owner dashboard reflects updated payout status
+
+
+________________
+
+
+Flow 2: Booking Finance Sync
+Admin opens booking
+Admin clicks Recompute Finance
+Backend loads booking data
+Backend resolves yacht and owner
+Backend loads pricing rules, fuel settings, and ledger entries
+Finance engine recalculates breakdown
+Snapshot hash is compared with previous snapshot
+If changed, delta ledger entries are created
+If pricing is missing, admin flag is created
+Admin sees recomputation result
+
+
+________________
+
+
+Flow 3: Missing Pricing Resolution
+System creates missing pricing flag
+Admin opens Admin Flags
+Admin reviews booking payload
+Admin opens pricing mapping
+Admin adds missing yacht tour price
+Admin reruns booking sync
+System recalculates booking financials
+Flag is marked resolved
+
+
+________________
+
+
+17) Recommended Admin UI Navigation
+Dashboard
+Owners
+Yachts
+Bookings
+Finance
+Ledger
+Flags
+Payouts
+Reports
+Settings
+Audit Logs
+
+
+The most important sections should be Dashboard, Bookings, Finance, Ledger, Flags, and Payouts.
+________________
+
+
+18) Final Recommended Admin System Description
+The admin side should be a separate internal operations portal connected to the same FastAPI backend and database. It should extend the current owner-app backend by adding dedicated admin routers, role-based permissions, audit logging, payout workflows, finance controls, and exception-resolution tools.
+The strongest architecture is:
+Admin Web App
+FastAPI Admin Routes
+Admin Services
+Finance Engine
+Booking Sync Service
+Finance Repository
+PostgreSQL Database
+S3 Asset Storage
+Email and Notification Services
+Audit Logs
+
+
+This architecture keeps the owner app clean while giving internal operators full control over yacht ownership, booking visibility, finance computation, manual corrections, payout approvals, and exception handling. Since the current backend already includes finance rules, fuel settings, admin flags, ledger entries, booking snapshots, and owner-scoped dashboards, the admin side should mainly formalize those capabilities into a complete control panel with stronger permissions, review workflows, and audit trails.

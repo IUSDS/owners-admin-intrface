@@ -1,0 +1,60 @@
+OWNERS APP — THEME REFERENCE (for Admin Web)
+=============================================
+
+Overall feel: clean white surface with soft sky-blue accents and a deep navy
+brand color. Cards sit on tinted blue backgrounds; primary actions use the
+navy. Two recurring linear gradients (sky-to-white and bright-blue-to-navy)
+carry most of the brand identity.
+
+
+BACKGROUND GRADIENTS
+--------------------
+App shell (top, vertical)    : #A7D1FC -> #FFFFFF
+App shell (bottom, vertical) : #FFFFFF -> #A7D1FC
+Accent / hero gradient       : #3898FF -> #033D8B   (diagonal, 0,0 -> 1,1)
+                               Used on: Home month-earnings chart card,
+                               Calendar event highlight, primary feature CTAs.
+
+
+PRIMARY / SECONDARY COLORS
+--------------------------
+Primary (brand navy)      : #033D8B   — text, icons, primary buttons, borders
+Primary (button variant)  : #023B93   — Login button, Profile primary button
+Secondary (sky blue)      : #A7D1FC   — gradient base, calendar accent
+Secondary (mid blue)      : #3898FF   — gradient highlight, accent
+Tertiary (link / muted)   : #245EA8   — inactive tab text, secondary links
+Border / shadow blue      : #0A66C2   — card borders & subtle shadows (used at /20–/60 opacity)
+
+
+COMPONENT COLORS
+----------------
+Surface (base)            : #FFFFFF
+Card tint (default)       : #D2EAFF   — earning cards, calendar cards, tab top borders
+Card tint (highlighted)   : #C2E3FF   — segmented control bg, Home action rows
+Icon chip / pill bg       : #E6F2FF   — back button circles
+Calendar chip bg          : #E8F3FF   — calendar header icon, year select
+Divider (blue tint)       : #B6D6F5
+Divider (neutral)         : #EEF2F7 / #E5E7EB / #E6EEF8
+
+Text — heading / body     : #033D8B   (brand navy)
+Text — slate              : #0F172A   (icons, dense headers)
+Text — muted              : #6B7280 / #64748B
+Text — placeholder        : #9CA3AF / #94A3B8
+Text — calendar weekday   : #6A7C90
+
+Status — AVAILABLE        : #22C55E   (green)
+Status — ON_TRIP          : #F59E0B   (amber)
+Status — OFFLINE / error  : #EF4444   (red)
+Notification dot          : #FF1A1A
+
+Avatar / neutral chip bg  : #F1F5F9
+
+
+SHAPE & ELEVATION
+-----------------
+Radius: cards rounded-2xl/3xl; pills/buttons rounded-xl; icon circles full.
+Borders: light cards use a bottom border in navy at 40–60% opacity for the
+"lifted" look (e.g. border-b-4 border-[#033D8B]/60).
+Shadow: iOS shadowColor #000, opacity 0.06–0.15, radius 6–12.
+
+Typography weights in use: normal, medium, semibold, bold (system font).

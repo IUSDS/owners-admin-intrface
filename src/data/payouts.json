@@ -1,0 +1,6 @@
+[
+  { "id": "B-2026-05-23", "ownerId": "o-001", "ownerName": "David Roe", "fromDate": "2026-05-01", "toDate": "2026-05-15", "gross": 38120, "expenses": 8400, "adjustments": 240, "net": 29960, "status": "APPROVED", "createdAt": "2026-05-23T10:00:00Z" },
+  { "id": "B-2026-05-22", "ownerId": "o-003", "ownerName": "Marcus Hale", "fromDate": "2026-05-01", "toDate": "2026-05-15", "gross": 71240, "expenses": 14820, "adjustments": 0, "net": 56420, "status": "PENDING_REVIEW", "createdAt": "2026-05-22T09:00:00Z" },
+  { "id": "B-2026-05-20", "ownerId": "o-005", "ownerName": "Tomás Vega", "fromDate": "2026-05-01", "toDate": "2026-05-15", "gross": 58820, "expenses": 11200, "adjustments": -300, "net": 47320, "status": "PAID", "createdAt": "2026-05-20T11:00:00Z" },
+  { "id": "B-2026-05-18", "ownerId": "o-002", "ownerName": "Sandra Levin", "fromDate": "2026-04-15", "toDate": "2026-04-30", "gross": 24100, "expenses": 5400, "adjustments": 0, "net": 18700, "status": "DRAFT", "createdAt": "2026-05-18T08:00:00Z" }
+]

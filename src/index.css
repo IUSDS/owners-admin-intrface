@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@source "./**/*.{js,jsx,ts,tsx}";
+
+@theme {
+  --color-navy: #033D8B;
+  --color-navy-btn: #023B93;
+  --color-sky: #A7D1FC;
+  --color-blue-mid: #3898FF;
+  --color-link: #245EA8;
+  --color-border-blue: #0A66C2;
+
+  --color-card-tint: #D2EAFF;
+  --color-card-tint-hi: #C2E3FF;
+  --color-chip: #E6F2FF;
+  --color-cal-chip: #E8F3FF;
+  --color-divider-blue: #B6D6F5;
+  --color-divider: #E6EEF8;
+
+  --color-text-slate: #0F172A;
+  --color-text-muted: #6B7280;
+  --color-text-subtle: #64748B;
+  --color-text-placeholder: #9CA3AF;
+  --color-text-weekday: #6A7C90;
+
+  --color-status-available: #22C55E;
+  --color-status-trip: #F59E0B;
+  --color-status-offline: #EF4444;
+  --color-notify-dot: #FF1A1A;
+
+  --color-avatar-bg: #F1F5F9;
+
+  --radius-card: 1rem;
+  --radius-card-lg: 1.5rem;
+  --radius-pill: 0.75rem;
+
+  --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.06);
+  --shadow-elev: 0 8px 24px rgba(0, 0, 0, 0.10);
+}
+
+@utility bg-shell {
+  background-image: linear-gradient(180deg, #A7D1FC 0%, #FFFFFF 35%, #FFFFFF 65%, #A7D1FC 100%);
+  background-attachment: fixed;
+}
+
+@utility bg-hero {
+  background-image: linear-gradient(135deg, #3898FF 0%, #033D8B 100%);
+}
+
+@utility border-lift {
+  border-bottom: 4px solid rgba(3, 61, 139, 0.6);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #033D8B;
+  -webkit-font-smoothing: antialiased;
+}

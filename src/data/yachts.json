@@ -1,0 +1,14 @@
+[
+  { "id": "y-001", "name": "KYC - 52' Rally Point", "ownerId": "o-001", "length": 52, "make": "Sea Ray", "year": 2019, "status": "AVAILABLE", "bookingsThisMonth": 14, "revenueThisMonth": 64200 },
+  { "id": "y-002", "name": "KYC - 48' Saltwater Hymn", "ownerId": "o-001", "length": 48, "make": "Tiara", "year": 2021, "status": "ON_TRIP", "bookingsThisMonth": 11, "revenueThisMonth": 51980 },
+  { "id": "y-003", "name": "KC - 64' Levin Star", "ownerId": "o-002", "length": 64, "make": "Princess", "year": 2020, "status": "AVAILABLE", "bookingsThisMonth": 9, "revenueThisMonth": 58800 },
+  { "id": "y-004", "name": "KYC - 45' Hale Breeze", "ownerId": "o-003", "length": 45, "make": "Boston Whaler", "year": 2018, "status": "AVAILABLE", "bookingsThisMonth": 16, "revenueThisMonth": 71240 },
+  { "id": "y-005", "name": "KC - 70' Hale Majesty", "ownerId": "o-003", "length": 70, "make": "Azimut", "year": 2022, "status": "AVAILABLE", "bookingsThisMonth": 7, "revenueThisMonth": 84210 },
+  { "id": "y-006", "name": "KYC - 50' Hale Mariner", "ownerId": "o-003", "length": 50, "make": "Beneteau", "year": 2017, "status": "OFFLINE", "bookingsThisMonth": 0, "revenueThisMonth": 0 },
+  { "id": "y-007", "name": "KC - 55' Anand Voyager", "ownerId": "o-004", "length": 55, "make": "Sunseeker", "year": 2020, "status": "AVAILABLE", "bookingsThisMonth": 8, "revenueThisMonth": 45110 },
+  { "id": "y-008", "name": "KYC - 42' Vega Drift", "ownerId": "o-005", "length": 42, "make": "Grady-White", "year": 2019, "status": "AVAILABLE", "bookingsThisMonth": 13, "revenueThisMonth": 58820 },
+  { "id": "y-009", "name": "KC - 58' Vega Horizon", "ownerId": "o-005", "length": 58, "make": "Riviera", "year": 2021, "status": "ON_TRIP", "bookingsThisMonth": 10, "revenueThisMonth": 103410 },
+  { "id": "y-010", "name": "KYC - 38' Park Pearl", "ownerId": "o-006", "length": 38, "make": "Boston Whaler", "year": 2018, "status": "AVAILABLE", "bookingsThisMonth": 6, "revenueThisMonth": 38900 },
+  { "id": "y-011", "name": "KC - 60' Wells Tide", "ownerId": "o-007", "length": 60, "make": "Sunseeker", "year": 2019, "status": "OFFLINE", "bookingsThisMonth": 0, "revenueThisMonth": 0 },
+  { "id": "y-012", "name": "KYC - 47' Wells Stream", "ownerId": "o-007", "length": 47, "make": "Sea Ray", "year": 2020, "status": "AVAILABLE", "bookingsThisMonth": 12, "revenueThisMonth": 49280 }
+]

@@ -1,0 +1,29 @@
+{
+  "kpis": {
+    "activeOwners": 23,
+    "totalYachts": 31,
+    "bookingsThisMonth": 187,
+    "revenueThisMonth": 412380,
+    "payoutPending": 84510,
+    "openFlags": 9,
+    "missingPricingIssues": 4,
+    "fuelPricePerGallon": 5.85,
+    "activeFinanceRules": 12
+  },
+  "recentActivity": [
+    { "id": "a1", "type": "booking_sync", "label": "KYC booking #FH-29485 synced", "actor": "system", "at": "2026-05-25T08:42:00Z" },
+    { "id": "a2", "type": "flag_created", "label": "Flag: missing_pricing for KC-9921", "actor": "system", "at": "2026-05-25T08:11:00Z" },
+    { "id": "a3", "type": "ledger_added", "label": "Manual ledger entry +$240 (Yacht: Rally Point)", "actor": "Casey W.", "at": "2026-05-24T22:01:00Z" },
+    { "id": "a4", "type": "payout_approved", "label": "Payout batch B-2026-05-23 approved", "actor": "Morgan P.", "at": "2026-05-24T17:30:00Z" },
+    { "id": "a5", "type": "owner_updated", "label": "Owner profile updated: David Roe", "actor": "Casey W.", "at": "2026-05-24T15:14:00Z" },
+    { "id": "a6", "type": "fuel_setting", "label": "Fuel price updated to $5.85/gal", "actor": "Morgan P.", "at": "2026-05-23T13:00:00Z" }
+  ],
+  "monthlyRevenue": [
+    { "month": "Dec", "value": 280400 },
+    { "month": "Jan", "value": 305120 },
+    { "month": "Feb", "value": 268900 },
+    { "month": "Mar", "value": 332210 },
+    { "month": "Apr", "value": 389450 },
+    { "month": "May", "value": 412380 }
+  ]
+}
