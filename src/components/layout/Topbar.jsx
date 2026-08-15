@@ -1,8 +1,24 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import Icon from '../ui/Icon.jsx'
+import { useAuth } from '../../context/AuthContext.jsx'
+import { initials } from '../../lib/format.js'
 
 export default function Topbar() {
   const [open, setOpen] = useState(false)
+  const { admin, logout } = useAuth()
+  const navigate = useNavigate()
+
+  const displayName = admin?.name || admin?.username || 'Admin'
+
+  async function handleSignOut() {
+    setOpen(false)
+    try {
+      await logout()
+    } finally {
+      navigate('/login', { replace: true })
+    }
+  }
 
   return (
     <header className="h-16 bg-white/80 backdrop-blur border-b border-divider-blue px-6 flex items-center gap-4 sticky top-0 z-10">
@@ -28,9 +44,9 @@ export default function Topbar() {
           className="flex items-center gap-2 h-10 pl-1 pr-3 rounded-full bg-chip hover:bg-card-tint-hi"
         >
           <span className="h-8 w-8 rounded-full bg-hero text-white text-sm font-semibold flex items-center justify-center">
-            AD
+            {initials(displayName)}
           </span>
-          <span className="text-sm font-medium text-navy">Admin</span>
+          <span className="text-sm font-medium text-navy">{displayName}</span>
           <Icon name="chevronDown" size={16} className="text-text-muted" />
         </button>
         {open && (
@@ -38,7 +54,10 @@ export default function Topbar() {
             <button className="w-full text-left px-3 h-9 rounded-lg hover:bg-chip text-text-slate flex items-center gap-2">
               <Icon name="settings" size={16} /> Account
             </button>
-            <button className="w-full text-left px-3 h-9 rounded-lg hover:bg-chip text-text-slate flex items-center gap-2">
+            <button
+              onClick={handleSignOut}
+              className="w-full text-left px-3 h-9 rounded-lg hover:bg-chip text-text-slate flex items-center gap-2"
+            >
               <Icon name="logout" size={16} /> Sign out
             </button>
           </div>

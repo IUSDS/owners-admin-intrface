@@ -7,11 +7,14 @@ const STYLES = {
   muted: 'bg-avatar-bg text-text-muted',
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const STATUS_VARIANT = {
   AVAILABLE: 'success',
   ON_TRIP: 'warn',
   OFFLINE: 'danger',
   ACTIVE: 'success',
+  INACTIVE: 'muted',
+  DELETED: 'muted',
   PAID: 'success',
   APPROVED: 'success',
   RESOLVED: 'success',
@@ -24,6 +27,12 @@ export const STATUS_VARIANT = {
   CANCELLED: 'muted',
   KYC: 'info',
   KC: 'warn',
+  // Booking statuses
+  COMPLETED: 'success',
+  CONFIRMED: 'success',
+  BOOKED: 'info',
+  PENDING: 'warn',
+  NO_SHOW: 'muted',
 }
 
 export default function Badge({ children, variant = 'default', className = '' }) {
